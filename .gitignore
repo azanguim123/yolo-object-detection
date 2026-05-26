@@ -4,4 +4,4 @@ __pycache__/
 models/
 outputs/
 .DS_Store
-*.mp4
+*.mp4yolov8n.pt
