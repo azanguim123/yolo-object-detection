@@ -5,3 +5,4 @@ models/
 outputs/
 .DS_Store
 *.mp4yolov8n.pt
+yolov8n.pt
