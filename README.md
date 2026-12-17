@@ -5,6 +5,7 @@
 ![Streamlit](https://img.shields.io/badge/Streamlit-App-red?logo=streamlit&logoColor=white)
 ![OpenCV](https://img.shields.io/badge/OpenCV-4.x-green?logo=opencv&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-lightgrey)
+[![CI](https://github.com/azanguim123/yolo-object-detection/actions/workflows/ci.yml/badge.svg)](https://github.com/azanguim123/yolo-object-detection/actions/workflows/ci.yml)
 
 > Real-time object detection system capable of detecting and counting **cars, people, and 80+ object classes** from images and live webcam streams — powered by YOLOv8 and deployed as an interactive web app.
 
@@ -21,13 +22,13 @@
 ## 🎯 Features
 
 - 🚀 **Real-time detection** with YOLOv8n (optimized for speed)
-- 🎥 **Live webcam stream** with bounding boxes overlay
-- 📷 **Image upload** detection
-- 🔍 **Object filtering** — focus on specific classes (cars, persons, etc.)
+- 📷 **Image upload** detection in the web app
+- 🔍 **Class filter** on all 80 COCO classes, applied inside the model, so the annotated image and the counts always match
+- 🎚️ **Confidence threshold** slider
 - 📊 **Object counting** per class
-- ⚡ **FPS monitoring** in real-time
-- 💾 **Video recording** output
-- 🌐 **Interactive web interface** via Streamlit
+- ⚡ **Inference time / FPS** display
+- 🎥 **Live webcam** detection (local), with **video recording** to `outputs/output.mp4` in the command-line mode
+- ✅ Unit-tested helpers and CI on GitHub Actions
 
 ---
 
@@ -62,7 +63,12 @@
 
 ```
 yolo-object-detection/
-├── src/                  # Source modules
+├── src/
+│   ├── utils.py          # Class-name → id mapping, object counting, FPS
+│   ├── image_detect.py   # Image detection (CLI)
+│   ├── webcam.py         # Webcam detection + recording (CLI)
+│   └── main.py           # Command-line menu
+├── tests/                # Unit tests (no model download needed)
 ├── assets/               # Demo images and screenshots
 ├── streamlit_app.py      # Main Streamlit application
 ├── requirements.txt      # Python dependencies
@@ -99,6 +105,24 @@ streamlit run streamlit_app.py
 
 Then open your browser at `http://localhost:8501`
 
+> The webcam mode of the web app uses the camera of the machine running Streamlit, so it only works locally (a hosted demo would need `streamlit-webrtc`).
+
+### Command-line mode
+
+```bash
+python -m src.main
+```
+
+Image mode saves the annotated picture to `outputs/result.jpg`; webcam mode shows a live window (ESC to quit) and records `outputs/output.mp4`.
+The live window needs the GUI build of OpenCV: `pip install opencv-python` (the `-headless` build in `requirements.txt` is kept for server deployment).
+
+## 🧪 Tests
+
+```bash
+pip install pytest
+pytest -q
+```
+
 ---
 
 ## 💡 Use Cases
@@ -114,6 +138,7 @@ Then open your browser at `http://localhost:8501`
 
 - [ ] Custom dataset training on traffic signs (German road signs 🇩🇪)
 - [ ] Model fine-tuning for improved accuracy on specific classes
+- [ ] Browser webcam in the hosted demo (`streamlit-webrtc`)
 - [ ] Docker containerization for easy deployment
 - [ ] Cloud deployment (Streamlit Cloud / HuggingFace Spaces)
 - [ ] Mobile-optimized version

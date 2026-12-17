@@ -1,24 +1,21 @@
-from image_detect import ImageDetector
-from webcam import WebcamDetector
+"""Command-line entry point.  Run from the project root:  python -m src.main"""
+from src.image_detect import ImageDetector
+from src.webcam import WebcamDetector
+
 
 def main():
     print("=== YOLO Object Detection ===")
-    print("1. Image Detection")
-    print("2. Webcam Detection")
+    print("1. Image detection")
+    print("2. Webcam detection (ESC to quit, recording saved to outputs/output.mp4)")
 
-    choice = input("Choisir une option (1 ou 2): ")
-
+    choice = input("Choose an option (1 or 2): ").strip()
     if choice == "1":
-        image_path = input("Chemin de l'image: ")
-        detector = ImageDetector()
-        detector.detect(image_path)
-
+        ImageDetector().detect(input("Image path: ").strip())
     elif choice == "2":
-        detector = WebcamDetector()
-        detector.run()
-
+        WebcamDetector().run()
     else:
-        print("❌ Choix invalide")
+        print("Invalid choice")
+
 
 if __name__ == "__main__":
     main()
