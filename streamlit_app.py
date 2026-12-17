@@ -61,7 +61,7 @@ if mode == "Image":
 
         col1, col2 = st.columns([2, 1])
         with col1:
-            st.image(result.plot(), channels="BGR", use_container_width=True)
+            st.image(result.plot(), channels="BGR", width="stretch")
         with col2:
             st.subheader("📊 Object count")
             if counts:
